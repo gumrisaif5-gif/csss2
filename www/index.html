@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>حصار الرمال</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud" hidden>
+  <div id="top"><span id="sA" class="ta">0</span><span id="tim">0:00</span><span id="sB" class="tb">0</span><div id="sub"></div></div>
+  <div id="feed"></div>
+  <canvas id="mm" width="300" height="300"></canvas>
+  <div id="zoneInfo"></div>
+  <div id="vitals"><div class="bar"><i id="hpb"></i><b id="hpt">100</b></div><div class="bar ar"><i id="arb"></i><b id="art">0</b></div><div id="money"></div></div>
+  <div id="ammo"><div id="wn"></div><div><b id="am">30</b><span id="ar">/ 90</span></div><div id="slots"></div></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hitm"></div><div id="dmg"></div><div id="scope"></div><div id="rlbar"><i></i></div>
+  <div id="banner"><b></b><span></span></div>
+  <div id="fps"></div>
+  <button id="pauseBtn" aria-label="pause">II</button>
+  <div id="ctl">
+    <div id="stickBase"><i></i></div>
+    <button class="tb2" id="bFire" data-a="fire">🔥</button>
+    <button class="tb2" id="bAds" data-a="ads">◎</button>
+    <button class="tb2" id="bJump" data-a="jump">⤒</button>
+    <button class="tb2" id="bRl" data-a="reload">⟳</button>
+    <button class="tb2" id="bSw" data-a="swap">⇄</button>
+  </div>
+  <div id="buy" hidden><h3>متجر الأسلحة <span id="buyMoney"></span></h3><div id="buyList"></div><p>تبدأ الجولة بعد لحظات</p></div>
+</div>
+
+<div id="menu" class="scr">
+  <div class="logo"><svg viewBox="0 0 64 64" width="72" height="72"><rect width="64" height="64" rx="14" fill="#161b26"/><path d="M8 44l12-16 8 10 10-18 18 24z" fill="#e2a458"/><circle cx="46" cy="18" r="6" fill="#ffd9a0"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10" stroke="#3fb6c9" stroke-width="3" stroke-linecap="round"/></svg>
+    <h1>حصار الرمال</h1><p>لعبة إطلاق نار تكتيكية ضد بوتات ذكية</p></div>
+  <div class="modes" id="modes">
+    <button data-m="tdm"><b>4 ضد 4</b><span>جولات وشراء أسلحة</span></button>
+    <button data-m="br"><b>باتل رويال</b><span>16 لاعباً ودائرة تضيق</span></button>
+    <button data-m="dm"><b>قتال جماعي</b><span>كل لاعب لنفسه</span></button>
+    <button data-m="gg"><b>سباق الأسلحة</b><span>كل قتل سلاح أقوى</span></button>
+  </div>
+  <div class="row2"><button id="mSet" class="ghost">⚙ الإعدادات</button><button id="mHelp" class="ghost">؟ طريقة اللعب</button></div>
+  <div id="mInfo"></div>
+</div>
+
+<div id="settings" class="scr" hidden>
+  <div class="head"><button id="sBack" class="ghost">◂ رجوع</button><h2>الإعدادات</h2><button id="sReset" class="ghost">إعادة ضبط</button></div>
+  <div id="sBody"></div>
+</div>
+
+<div id="help" class="scr" hidden>
+  <div class="head"><button id="hBack" class="ghost">◂ رجوع</button><h2>طريقة اللعب</h2><span></span></div>
+  <div class="card"><p><b>الحركة:</b> العصا اليسرى. <b>التصويب:</b> اسحب بإصبعك على الجهة اليمنى. <b>النار:</b> زر 🔥. <b>التكبير:</b> ◎ للبنادق والقناصة.</p>
+  <p><b>4 ضد 4:</b> اشترِ سلاحك في أول الجولة. الفريق الذي يقضي على الآخر يفوز، وأول فريق يصل إلى 5 جولات يربح.</p>
+  <p><b>باتل رويال:</b> ابدأ بمسدس، اجمع الأسلحة والدروع والإسعافات، وابقَ داخل الدائرة الزرقاء. آخر ناجٍ يفوز.</p>
+  <p><b>سباق الأسلحة:</b> كل قتل يمنحك سلاحاً مختلفاً. أنهِ الخمسة أولاً.</p>
+  <p><b>الكمبيوتر:</b> WASD للحركة، الفأرة للتصويب، Space قفز، R إعادة تعبئة، 1-3 تبديل السلاح، Shift ركض، زر الفأرة الأيمن للتكبير.</p></div>
+</div>
+
+<div id="pause" class="scr over" hidden>
+  <div class="card c"><h2>متوقفة مؤقتاً</h2><button id="pRes">متابعة</button><button id="pSet" class="ghost">الإعدادات</button><button id="pQuit" class="ghost">خروج إلى القائمة</button></div>
+</div>
+
+<div id="result" class="scr over" hidden>
+  <div class="card c"><h2 id="rT"></h2><p id="rS"></p><p id="rK"></p><button id="rAgain">لعب مرة أخرى</button><button id="rMenu" class="ghost">القائمة</button></div>
+</div>
+
+<div id="spec" hidden><span id="specT"></span><button id="specQ" class="ghost">خروج</button></div>
+<div id="err" hidden></div>
+
+<script src="js/math.js"></script><script src="js/gl.js"></script><script src="js/geo.js"></script>
+<script src="js/weapons.js"></script><script src="js/models.js"></script><script src="js/map.js"></script>
+<script src="js/world.js"></script><script src="js/audio.js"></script><script src="js/settings.js"></script>
+<script src="js/combat.js"></script><script src="js/bots.js"></script><script src="js/game.js"></script>
+<script src="js/render.js"></script><script src="js/ui.js"></script>
+</body>
+</html>

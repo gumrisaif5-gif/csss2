@@ -1,0 +1,7 @@
+{
+  "appId": "com.saif.sandsiege",
+  "appName": "حصار الرمال",
+  "webDir": "www",
+  "backgroundColor": "#0b0e14",
+  "android": { "allowMixedContent": false }
+}
