@@ -29,13 +29,15 @@ jobs:
       - name: Landscape, fullscreen and app icon
         run: |
           M=android/app/src/main
+          if command -v magick >/dev/null 2>&1; then IM=magick; elif command -v convert >/dev/null 2>&1; then IM=convert; else sudo apt-get update -y && sudo apt-get install -y imagemagick && IM=convert; fi
+          echo "Using $IM"
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' $M/AndroidManifest.xml
           sed -i 's#<style name="AppTheme.NoActionBar"[^>]*>#&\n<item name="android:windowFullscreen">true</item>\n<item name="android:windowLayoutInCutoutMode">shortEdges</item>#' $M/res/values/styles.xml
           for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
             n=${d%%:*}; r=${d#*:}; s=${r%%:*}; f=${r#*:}
-            convert icon.png -resize ${s}x${s} $M/res/mipmap-$n/ic_launcher.png
-            convert icon.png -resize ${s}x${s} $M/res/mipmap-$n/ic_launcher_round.png
-            convert icon.png -resize $((f*62/100))x$((f*62/100)) -background none -gravity center -extent ${f}x${f} $M/res/mipmap-$n/ic_launcher_foreground.png
+            $IM icon.png -resize ${s}x${s} $M/res/mipmap-$n/ic_launcher.png
+            $IM icon.png -resize ${s}x${s} $M/res/mipmap-$n/ic_launcher_round.png
+            $IM icon.png -resize $((f*62/100))x$((f*62/100)) -background none -gravity center -extent ${f}x${f} $M/res/mipmap-$n/ic_launcher_foreground.png
           done
           sed -i 's#<color name="ic_launcher_background">[^<]*#<color name="ic_launcher_background">\#161b26#' $M/res/values/ic_launcher_background.xml
 
